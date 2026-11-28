@@ -4,7 +4,7 @@ import { Check, ExternalLink, RotateCcw, Search, ShoppingCart, SquareMousePointe
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { VineTendril } from "@/assets/motifs/Motifs";
-import screenshot from "@/assets/amazon-add-to-cart.jpg";
+import { CartImageComparison } from "./CartImageComparison";
 import { advanceCartJourney, type JourneyMode, type JourneyStage } from "@/lib/cartJourney";
 
 export function CartJourneyDemo() {
@@ -62,10 +62,7 @@ export function CartJourneyDemo() {
               </motion.div>
             </AnimatePresence>
           </div>
-          <figure className="mt-4">
-            <figcaption className="text-xs text-muted-foreground mb-2">Launched search experience</figcaption>
-            <img src={screenshot} alt="Amazon search results with yellow Add to Cart buttons" className="w-full max-h-64 object-contain bg-secondary rounded-sm" />
-          </figure>
+          <CartImageComparison />
         </div>
       </DialogContent>
     </Dialog>
