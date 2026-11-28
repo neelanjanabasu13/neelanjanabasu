@@ -3,7 +3,7 @@ import { MapPin, Download, Linkedin, Mail, ChevronDown, Github, BadgeCheck, Arro
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { resumeData } from "@/data/resumeData";
 import profilePhoto from "@/assets/profile-photo.png";
-import resumePdf from "@/assets/Neelanjana_Basu.pdf.asset.json";
+import resumePdf from "@/assets/Neelanjana_Basu_CV.pdf.asset.json";
 import { LotusLeaves, VineTendril, Fish, TreeOfLife } from "@/assets/motifs/Motifs";
 import { MotifReveal } from "@/components/MotifReveal";
 import { SkyMark } from "@/components/SkyMark";
@@ -75,7 +75,7 @@ export const HeroSection = () => {
             transition={{ delay: 0.4 }}
             className="text-lg sm:text-xl text-muted-foreground max-w-4xl mx-auto mb-8 text-justify"
           >
-            Ten years in product before that, most of it at Amazon, most recently Senior Product Manager on Add to Cart in Search. I like problems where nobody has agreed on the question yet. Permanently curious, reliably specific. Open to AI product roles.
+            Ten years in product before that, most of it at Amazon, most recently Senior Product Manager on Add to Cart in Search. I like problems where nobody has agreed on the question yet. Permanently curious, reliably specific. Open to AI product roles with real ownership and a hard problem.
             <span className="inline-block align-middle ml-2">
               <Fish size={20} />
             </span>
@@ -160,7 +160,7 @@ export const HeroSection = () => {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.55 }}
-            className="flex justify-center gap-4 mb-16"
+            className="flex flex-wrap justify-center items-center gap-4 mb-16"
           >
             <Tooltip>
               <TooltipTrigger asChild>
@@ -222,7 +222,7 @@ export const HeroSection = () => {
               <TooltipTrigger asChild>
                 <a
                   href={resumePdf.url}
-                  download="Neelanjana_Basu.pdf"
+                  download="Neelanjana_Basu_CV.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Download Neelanjana's resume"
@@ -245,6 +245,25 @@ export const HeroSection = () => {
               </TooltipTrigger>
               <TooltipContent>{resumeData.personal.location}</TooltipContent>
             </Tooltip>
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              <a
+                href={resumePdf.url}
+                download="Neelanjana_Basu_CV.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Download Neelanjana's CV as a PDF"
+                className="rounded-full bg-accent px-5 py-2 text-sm font-semibold text-accent-foreground transition-colors hover:bg-accent/85"
+              >
+                Download CV
+              </a>
+              <a
+                href={`mailto:${resumeData.personal.email}`}
+                aria-label="Email Neelanjana"
+                className="rounded-full border-2 border-accent px-5 py-2 text-sm font-semibold text-accent transition-colors hover:bg-accent/10"
+              >
+                Email me
+              </a>
+            </div>
           </motion.div>
 
           {/* Stats row */}
