@@ -15,6 +15,13 @@
       "when": 1795716502819,
       "tag": "0001_tighten_work_inquiries_insert",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795908366769,
+      "tag": "0002_create_guestbook_notes",
+      "breakpoints": true
     }
   ]
 }

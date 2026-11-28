@@ -8,7 +8,8 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { resumeData } from "@/data/resumeData";
+import { Input } from "@/components/ui/input";
+import { supabase } from "@/integrations/supabase/client";
 import { TreeOfLife, VineTendril } from "@/assets/motifs/Motifs";
 import { PanelLabel } from "./PanelLabel";
 import { MotifBand, type BandVariant } from "./MotifBand";
@@ -23,28 +24,22 @@ const BAND_ROTATION: BandVariant[] = [
   "dotline",
 ];
 
-const STORAGE_KEY = "guestbook.notes.v1";
-
-type Note = { text: string; at: number };
-
-const loadNotes = (): Note[] => {
-  if (typeof window === "undefined") return [];
-  try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return [];
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed.slice(0, 60) : [];
-  } catch {
-    return [];
-  }
-};
+type Note = { id: string; name: string; message: string; created_at: string };
 
 export const GuestbookSection = () => {
+  const [name, setName] = useState("");
   const [message, setMessage] = useState("");
   const [notes, setNotes] = useState<Note[]>([]);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState("");
 
   useEffect(() => {
-    setNotes(loadNotes());
+    supabase
+      .from("guestbook_notes")
+      .select("id,name,message,created_at")
+      .order("created_at", { ascending: false })
+      .limit(60)
+      .then(({ data }) => setNotes((data as Note[]) ?? []));
   }, []);
 
   const pickBand = (i: number): BandVariant => {
@@ -52,20 +47,25 @@ export const GuestbookSection = () => {
     return BAND_ROTATION[i % BAND_ROTATION.length];
   };
 
-  const handlePinItUp = () => {
+  const handlePinItUp = async () => {
     const text = message.trim();
-    if (!text) return;
-    const next: Note[] = [{ text, at: Date.now() }, ...notes].slice(0, 60);
-    setNotes(next);
-    try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-    } catch {
-      // ignore
+    const who = name.trim();
+    if (!text || !who) return;
+    setSaving(true);
+    setError("");
+    const { data, error: err } = await supabase
+      .from("guestbook_notes")
+      .insert({ name: who.slice(0, 80), message: text.slice(0, 1000) })
+      .select("id,name,message,created_at")
+      .single();
+    setSaving(false);
+    if (err || !data) {
+      setError("That did not pin. Please try again.");
+      return;
     }
+    setNotes((prev) => [data as Note, ...prev]);
     setMessage("");
-    const subject = encodeURIComponent("Hello from your guestbook");
-    const body = encodeURIComponent(text);
-    window.location.href = `mailto:${resumeData.personal.email}?subject=${subject}&body=${body}`;
+    setName("");
   };
 
   return (
@@ -87,7 +87,7 @@ export const GuestbookSection = () => {
             <span className="italic">Sign the wall</span>
           </h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            No contact form, because everything you need to reach me is at the top of this page. This is for the other thing: tell me what you are building, what you disagreed with, or what this page reminded you of. I read all of it.
+            Tell me what you are building, what you disagreed with, or what this page reminded you of. I read all of it.
           </p>
           <div className="flex justify-center mt-4 opacity-80">
             <MotifReveal><VineTendril size={16} /></MotifReveal>
@@ -101,12 +101,21 @@ export const GuestbookSection = () => {
           transition={{ duration: 0.5, delay: 0.1 }}
           className="max-w-2xl mx-auto"
         >
+          <Input
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            maxLength={80}
+            placeholder="Your name"
+            aria-label="Your name"
+            className="mb-4 bg-card border-border focus-visible:ring-foreground"
+          />
           <TooltipProvider>
             <Tooltip>
               <TooltipTrigger asChild>
                 <Textarea
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
+                  maxLength={1000}
                   placeholder="Drop a line to say hello!"
                   className="min-h-[160px] mb-4 resize-none bg-card border-border focus-visible:ring-foreground"
                 />
@@ -117,10 +126,11 @@ export const GuestbookSection = () => {
             </Tooltip>
           </TooltipProvider>
 
-          <div className="flex justify-end">
+          <div className="flex items-center justify-end gap-4">
+            {error && <p className="text-sm text-destructive">{error}</p>}
             <Button
               onClick={handlePinItUp}
-              disabled={!message.trim()}
+              disabled={!message.trim() || !name.trim() || saving}
               className="px-8 rounded-full bg-foreground text-background hover:bg-foreground/90"
             >
               Pin it up
@@ -132,7 +142,7 @@ export const GuestbookSection = () => {
           <div className="mt-12 max-w-4xl mx-auto grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {notes.map((n, i) => (
               <motion.article
-                key={`${n.at}-${i}`}
+                key={n.id}
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.35, delay: i * 0.03 }}
@@ -141,10 +151,10 @@ export const GuestbookSection = () => {
                 <MotifBand variant={pickBand(i)} height={18} withRails={false} />
                 <div className="p-4">
                   <p className="text-sm text-foreground whitespace-pre-wrap">
-                    {n.text}
+                    {n.message}
                   </p>
                   <p className="mt-3 text-[11px] uppercase tracking-widest text-muted-foreground">
-                    Pinned {new Date(n.at).toLocaleDateString()}
+                    {n.name} · {new Date(n.created_at).toLocaleDateString()}
                   </p>
                 </div>
               </motion.article>
