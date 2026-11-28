@@ -14,7 +14,7 @@ const portfolioItems = [
     title: "Add to Cart on Search",
     category: "Amazon",
     description:
-      "Revolutionary feature enabling customers to add products directly from search results, scaling to 93% worldwide impressions.",
+      "Let customers add to cart without opening the product page and scaled to 93% of search. The first A/B test looked negative, until I found the measurement was wrong.",
     impact: "$2B Revenue Impact",
     image: addToCartImg,
     focus: "right 60%",
