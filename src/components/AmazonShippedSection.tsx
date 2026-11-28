@@ -7,6 +7,7 @@ import pantryImg from "@/assets/amazon-pantry.png";
 import visualNavImg from "@/assets/amazon-visual-nav-coffee.jpeg";
 import { Peacock, VineTendril, LeafTrio, Sun } from "@/assets/motifs/Motifs";
 import { PanelLabel } from "./PanelLabel";
+import { CartJourneyDemo } from "./CartJourneyDemo";
 
 const portfolioItems = [
   {
@@ -109,6 +110,7 @@ export const AmazonShippedSection = () => {
                 className="folk-card hover:border-foreground/30 flex flex-col"
               >
                 <div className="relative aspect-video overflow-hidden bg-secondary">
+                  {item.id === 1 && !isFlipped && <CartJourneyDemo />}
                   <AnimatePresence mode="wait" initial={false}>
                     {!isFlipped ? (
                       <motion.div
