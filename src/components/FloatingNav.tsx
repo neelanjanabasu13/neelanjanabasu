@@ -4,14 +4,10 @@ import { Menu, X } from "lucide-react";
 import { LeafTrio } from "@/assets/motifs/Motifs";
 
 const actualNavItems = [
-  { id: "quietcrew", label: "Quietcrew" },
-  { id: "ai-products", label: "AI builds" },
-  { id: "portfolio", label: "Work portfolio" },
+  { id: "ai-products", label: "What I am building" },
+  { id: "portfolio", label: "What I built at Amazon" },
   { id: "experience", label: "Experience" },
   { id: "hire", label: "Work with me" },
-  { id: "education", label: "Education" },
-  { id: "guestbook", label: "Say Hello" },
-  { id: "contact", label: "Contact" },
 ];
 
 export const FloatingNav = () => {
@@ -26,13 +22,22 @@ export const FloatingNav = () => {
       const sections = actualNavItems.map((item) => document.getElementById(item.id));
       const scrollPosition = window.scrollY + 200;
 
+      let current = "hero";
       for (let i = sections.length - 1; i >= 0; i--) {
         const section = sections[i];
-        if (section && section.offsetTop <= scrollPosition) {
-          setActiveSection(actualNavItems[i].id);
+        if (!section) continue;
+        // offsetTop is measured against the nearest positioned ancestor, which
+        // is not the document for sections nested inside relative wrappers, so
+        // read the real document position instead.
+        const docTop = section.getBoundingClientRect().top + window.scrollY;
+        if (docTop <= scrollPosition) {
+          current = actualNavItems[i].id;
           break;
         }
       }
+      // Above the first linked section nothing is highlighted, so the pill
+      // never keeps showing a section the reader has already scrolled past.
+      setActiveSection(current);
     };
 
     window.addEventListener("scroll", handleScroll);
