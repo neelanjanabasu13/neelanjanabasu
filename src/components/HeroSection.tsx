@@ -73,7 +73,7 @@ export const HeroSection = () => {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4 }}
-            className="text-lg sm:text-xl text-muted-foreground max-w-4xl mx-auto mb-8 [text-wrap:pretty]"
+            className="text-lg text-muted-foreground max-w-4xl mx-auto mb-8 [text-wrap:balance]"
           >
             Ten years in product, most of it at Amazon as Senior Product Manager building core shopping experiences for Consumables worldwide. I like problems where nobody has agreed on the question yet. Permanently curious, reliably specific. Open to AI product roles with real ownership and a hard problem.
             <span className="inline-block align-middle ml-2">
