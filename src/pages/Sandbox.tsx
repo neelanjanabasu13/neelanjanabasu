@@ -38,7 +38,7 @@ const captionStyle: React.CSSProperties = {
 
 const HEADLINE = "I build AI products end to end.";
 const BODY =
-  "Ten years in product before that, most of it at Amazon, most recently Senior Product Manager on Add to Cart in Search. I like problems where nobody has agreed on the question yet. Open to AI product roles. Permanently curious, reliably specific.";
+  "Ten years in product, most of it at Amazon as Senior Product Manager building core shopping experiences for Consumables worldwide. I like problems where nobody has agreed on the question yet. Open to AI product roles with real ownership and a hard problem. Permanently curious, reliably specific.";
 
 const SocialRow = () => (
   <div className="flex justify-center items-center gap-6">

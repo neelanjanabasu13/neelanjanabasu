@@ -17,7 +17,7 @@ var get_profile_default = defineTool({
     const profile = {
       name: "Neelanjana Basu",
       headline: "I build AI products end to end.",
-      bio: "Ten years in product before that, most of it at Amazon, most recently Senior Product Manager on Add to Cart in Search. Open to AI product roles.",
+      bio: "Ten years in product, most of it at Amazon as Senior Product Manager building core shopping experiences for Consumables worldwide. Open to AI product roles with real ownership and a hard problem.",
       location: "London, UK",
       email: "neelanjanabasu13@gmail.com",
       links: {
