@@ -269,6 +269,29 @@ export const AIBuiltSection = () => {
           <p className="text-muted-foreground text-lg max-w-4xl mx-auto text-justify">
             After a decade at Amazon and the arrival of my second child, I took a career break. It turned out to be the most useful thing that could have happened to my curiosity. I spent it tinkering with every AI tool I could get my hands on! He is in nursery now and delighted about it, and the itch to build properly has come back. So has the appetite for a mission worth returning for.
           </p>
+          <p className="text-muted-foreground text-lg max-w-4xl mx-auto text-justify mt-4">
+            Alongside building, I founded Quietcrew, my own AI studio, where I
+            take products from idea to paying customers on my own: these are
+            live, priced and on sale today.{" "}
+            <a
+              href="https://quietcrew.ai/goldmine"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-foreground underline underline-offset-4 decoration-[#DC5A2E] hover:decoration-foreground"
+            >
+              Goldmine
+            </a>{" "}
+            finds London agencies their next client, and{" "}
+            <a
+              href="https://quietcrew.ai/outshine"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-foreground underline underline-offset-4 decoration-[#DC5A2E] hover:decoration-foreground"
+            >
+              Outshine
+            </a>{" "}
+            gives UK trades a free Google profile check.
+          </p>
           <div className="flex justify-center mt-6 opacity-80">
             <VineTendril size={18} />
           </div>
