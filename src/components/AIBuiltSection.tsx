@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { ExternalLink } from "lucide-react";
+import { ExternalLink, BadgeCheck } from "lucide-react";
 import { ProjectCard } from "./ProjectCard";
 import { quietcrewOffers } from "@/data/quietcrewOffers";
 import { AICarousel } from "./AICarousel";
@@ -291,6 +291,17 @@ export const AIBuiltSection = () => {
               Outshine
             </a>{" "}
             gives UK trades a free Google profile check.
+          </p>
+          <p className="mt-3 text-center">
+            <a
+              href="https://lovable-partner-directory.lovable.app/partners/quietcrew"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-xs text-muted-foreground transition-colors hover:text-foreground"
+            >
+              <BadgeCheck className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+              Lovable Expert Partner, verified listing
+            </a>
           </p>
           <div className="flex justify-center mt-6 opacity-80">
             <VineTendril size={18} />
