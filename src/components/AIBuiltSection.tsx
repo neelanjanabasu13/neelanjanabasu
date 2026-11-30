@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
+import { ExternalLink } from "lucide-react";
 import { ProjectCard } from "./ProjectCard";
+import { quietcrewOffers } from "@/data/quietcrewOffers";
 import { AICarousel } from "./AICarousel";
 import { GitHubActivity } from "./GitHubActivity";
 import { TreeOfLife, VineTendril, LotusLeaves } from "@/assets/motifs/Motifs";
@@ -229,13 +231,15 @@ const aiProducts: Project[] = [
 ];
 
 const PERSONAL_IDS = new Set([7, 10, 6, 5, 9]);
-const FRAMES = [
+type Frame = "business" | "hackathons" | "personal";
+const FRAMES: { key: Frame; label: string }[] = [
+  { key: "business", label: "My AI business" },
   { key: "hackathons", label: "Hackathons" },
   { key: "personal", label: "For myself" },
-] as const;
+];
 
 export const AIBuiltSection = () => {
-  const [frame, setFrame] = useState<"hackathons" | "personal">("hackathons");
+  const [frame, setFrame] = useState<Frame>("business");
   const shown = aiProducts.filter((p) =>
     frame === "personal" ? PERSONAL_IDS.has(p.id) : !PERSONAL_IDS.has(p.id)
   );
@@ -292,10 +296,52 @@ export const AIBuiltSection = () => {
               </button>
             ))}
           </div>
-          <AICarousel key={frame} projects={shown} />
+          {frame === "business" ? (
+            <BusinessOffers />
+          ) : (
+            <AICarousel key={frame} projects={shown} />
+          )}
           <GitHubActivity />
         </motion.div>
       </div>
     </section>
   );
 };
+
+const BusinessOffers = () => (
+  <div className="mt-8 grid gap-5 sm:grid-cols-2">
+    {quietcrewOffers.map((offer, index) => (
+      <motion.a
+        key={offer.name}
+        href={offer.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.5, delay: index * 0.08 }}
+        whileHover={{ y: -4 }}
+        aria-label={`Visit ${offer.name}`}
+        className="folk-card group flex flex-col p-6 bg-card"
+        style={{ borderTop: `6px solid ${offer.accent}` }}
+      >
+        <div className="flex items-baseline justify-between gap-3 mb-2">
+          <h4 className="text-lg font-medium text-foreground">{offer.name}</h4>
+          <span className="text-sm font-medium text-foreground whitespace-nowrap">
+            {offer.price}
+          </span>
+        </div>
+        <span className="text-xs font-medium text-muted-foreground mb-3">
+          {offer.audience}
+        </span>
+        <p className="text-muted-foreground text-sm flex-1 text-justify">
+          {offer.hook}
+        </p>
+        <ExternalLink
+          className="w-4 h-4 self-end text-foreground mt-4"
+          aria-hidden="true"
+        />
+      </motion.a>
+    ))}
+  </div>
+);
