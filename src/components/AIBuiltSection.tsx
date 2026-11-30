@@ -270,9 +270,9 @@ export const AIBuiltSection = () => {
             After a decade at Amazon and the arrival of my second child, I took a career break. It turned out to be the most useful thing that could have happened to my curiosity. I spent it tinkering with every AI tool I could get my hands on! He is in nursery now and delighted about it, and the itch to build properly has come back. So has the appetite for a mission worth returning for.
           </p>
           <p className="text-muted-foreground text-lg max-w-4xl mx-auto text-justify mt-4">
-            Alongside building, I founded Quietcrew, my own AI studio, where I
-            take products from idea to paying customers on my own: these are
-            live, priced and on sale today.{" "}
+            I founded Quietcrew Ltd, my own AI studio, where I take products from
+            idea to paying customers on my own. Right now I have two off the
+            shelf products live:{" "}
             <a
               href="https://quietcrew.ai/goldmine"
               target="_blank"
@@ -290,7 +290,8 @@ export const AIBuiltSection = () => {
             >
               Outshine
             </a>{" "}
-            gives UK trades a free Google profile check.
+            gives UK trades a free Google profile check. I also take on custom
+            build projects for clients.
           </p>
           <p className="mt-3 text-center">
             <a
