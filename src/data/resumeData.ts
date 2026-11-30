@@ -11,6 +11,20 @@ export const resumeData = {
   },
   experience: [
     {
+      id: 0,
+      company: "Quietcrew Ltd",
+      location: "London, UK",
+      roles: [
+        {
+          title: "Founder",
+          period: "Feb 2026 – Present",
+          description:
+            "Building an AI studio for UK small businesses: ready-made agent products and 1:1 consultancy, end to end. Ship LLM and agent products from problem framing to deployed code: multi-step research agents, workplace tooling, voice AI. Won the ElevenLabs hackathon (Jun 2026) and the Slack hackathon with Impact Receipts. Design evals for my own agents: rubrics, reference answers and failure-mode logs, sharpened by contract evaluation work on frontier models.",
+          achievements: [] as { metric: string; description: string }[],
+        },
+      ],
+    },
+    {
       id: 1,
       company: "Amazon",
       location: "London, UK",
